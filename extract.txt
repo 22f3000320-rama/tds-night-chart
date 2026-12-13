@@ -1,0 +1,2 @@
+Pipeline test: no chart was open, so no values were extracted.
+When a chart opens, this file holds the extraction script the agent used.
