@@ -1,2 +1,16 @@
-Pipeline test: no chart was open, so no values were extracted.
-When a chart opens, this file holds the extraction script the agent used.
+import os,json
+from playwright.sync_api import sync_playwright
+u=os.environ["TG_CHART_URL"]
+with sync_playwright() as p:
+    b=p.chromium.launch(headless=True);pg=b.new_page(viewport={"width":1400,"height":900})
+    os.makedirs("w",exist_ok=True);n=[0]
+    def r(x):
+        try:
+            n[0]+=1;open(f"w/r{n[0]}.txt","w").write(x.url.split("?")[0]+"\n"+x.text()[:200000])
+        except Exception:pass
+    pg.on("response",r)
+    pg.goto(u);pg.wait_for_load_state("networkidle")
+    pg.screenshot(path="w/chart.png");open("w/page.html","w").write(pg.content())
+    b.close()
+
+# Method: points embed each value as a PNG of digits (data URI) in the page script; ex.py loads the chart from $TG_CHART_URL, the images were decoded, upscaled and read visually, then sanity-checked against the line heights.

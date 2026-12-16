@@ -1,5 +1,1 @@
-# TDS GA6: The chart without a CSV
-
-The report for the GA6 chart question is published here by the student's AI agent.
-
-This commit is a pipeline test with placeholder values. It was not submitted. The real report.json replaces it when a chart opens.
+Revenue chart extraction: report.json (values), extract.txt (script+method). Values read from digit images embedded in the chart's points, checked against plotted heights.
